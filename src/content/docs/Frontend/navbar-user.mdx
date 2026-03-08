@@ -1,0 +1,63 @@
+---
+title: Navbar-user component Installation
+description: A guide to install navbar-user component.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+# Install components into your existing project
+
+<Steps>
+
+1. Create a vite react project:
+            ```bash
+            npm create vite@latest <project-name> -- --template react
+            ```
+
+2. Run command to install component:
+            ```bash
+            npx create-template-command component navbar-user
+            ```
+
+</Steps>
+
+## Preview
+
+```jsx live
+import { Menu, User, Bell } from "lucide-react";
+
+export default function Navbar() {
+  return (
+    <div style={{
+      width: "100%",
+      minHeight: "200px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      background: "#f8fafc",
+      padding: "2rem",
+    }}>
+      <nav style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "1rem 1.5rem",
+        background: "#111827",
+        color: "white",
+        width: "100%",
+        maxWidth: "800px",
+        borderRadius: "12px",
+      }}>
+        <div style={{ fontWeight: "bold", fontSize: "1.25rem" }}>
+          DevDocs
+        </div>
+        <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+          <Bell size={20} />
+          <User size={20} />
+          <Menu size={20} />
+        </div>
+      </nav>
+    </div>
+  );
+}
+```

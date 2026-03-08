@@ -1,0 +1,105 @@
+---
+title: Authify - Authentication Template
+description: A complete authentication template with JWT, middleware and user model.
+---
+
+import { Code, FileTree, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+export const userControllerCode = await fetch(
+  'https://raw.githubusercontent.com/Koustavjr/Authify/master/controllers/user.controller.js'
+).then(r => r.text());
+
+export const userMiddlewareCode = await fetch(
+  'https://raw.githubusercontent.com/Koustavjr/Authify/master/middlewares/user.middleware.js'
+).then(r => r.text());
+
+export const userModelCode = await fetch(
+  'https://raw.githubusercontent.com/Koustavjr/Authify/master/models/user.model.js'
+).then(r => r.text());
+
+export const userRouteCode = await fetch(
+  'https://raw.githubusercontent.com/Koustavjr/Authify/master/routes/user.route.js'
+).then(r => r.text());
+
+export const dbCode = await fetch(
+  'https://raw.githubusercontent.com/Koustavjr/Authify/master/utils/db.js'
+).then(r => r.text());
+
+export const mailCode = await fetch(
+  'https://raw.githubusercontent.com/Koustavjr/Authify/master/utils/mail.js'
+).then(r => r.text());
+
+export const indexCode = await fetch(
+  'https://raw.githubusercontent.com/Koustavjr/Authify/master/index.js'
+).then(r => r.text());
+
+A complete authentication template with JWT tokens, email verification, and protected routes.
+
+## Installation
+
+<Steps>
+
+1. Run command:
+
+    ```bash
+    npx create-template-command init <project-name>
+    ```
+
+2. Select the Authify template from the list.
+
+3. Add your environment variables:
+    ```bash
+    MONGO_URI=your_mongodb_uri
+    JWT_SECRET=your_jwt_secret
+    MAIL_USER=your_email
+    MAIL_PASS=your_email_password
+    ```
+
+</Steps>
+
+## Folder Structure
+
+<FileTree>
+- controllers/
+  - **user.controller.js**
+- middlewares/
+  - user.middleware.js
+- models/
+  - user.model.js
+- routes/
+  - user.route.js
+- utils/
+  - db.js
+  - mail.js
+- .gitignore
+- index.js
+- package-lock.json
+- package.json
+- readme.md
+</FileTree>
+
+## Source Files
+
+<Tabs>
+  <TabItem label="user.controller.js">
+    <Code code={userControllerCode} lang="js" title="controllers/user.controller.js" />
+  </TabItem>
+  <TabItem label="user.middleware.js">
+    <Code code={userMiddlewareCode} lang="js" title="middlewares/user.middleware.js" />
+  </TabItem>
+  <TabItem label="user.model.js">
+    <Code code={userModelCode} lang="js" title="models/user.model.js" />
+  </TabItem>
+  <TabItem label="user.route.js">
+    <Code code={userRouteCode} lang="js" title="routes/user.route.js" />
+  </TabItem>
+  <TabItem label="db.js">
+    <Code code={dbCode} lang="js" title="utils/db.js" />
+  </TabItem>
+  <TabItem label="mail.js">
+    <Code code={mailCode} lang="js" title="utils/mail.js" />
+  </TabItem>
+  <TabItem label="index.js">
+    <Code code={indexCode} lang="js" title="index.js" />
+  </TabItem>
+</Tabs>

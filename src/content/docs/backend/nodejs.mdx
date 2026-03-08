@@ -1,0 +1,98 @@
+---
+title: Nodejs Backend Template
+description: A guide to create nodejs backend.
+---
+
+import { Code, FileTree, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+export const dbCode = await fetch(
+  'https://raw.githubusercontent.com/Koustav216/Backend-Setup/main/src/db/index.js'
+).then(r => r.text());
+
+export const authCode = await fetch(
+  'https://raw.githubusercontent.com/Koustav216/Backend-Setup/main/src/middlewares/auth.middleware.js'
+).then(r => r.text());
+
+export const userModelCode = await fetch(
+  'https://raw.githubusercontent.com/Koustav216/Backend-Setup/main/src/models/user.model.js'
+).then(r => r.text());
+
+export const apiErrorCode = await fetch(
+  'https://raw.githubusercontent.com/Koustav216/Backend-Setup/main/src/utils/ApiError.js'
+).then(r => r.text());
+
+export const apiResponseCode = await fetch(
+  'https://raw.githubusercontent.com/Koustav216/Backend-Setup/main/src/utils/ApiResponse.js'
+).then(r => r.text());
+
+export const asyncHandlerCode = await fetch(
+  'https://raw.githubusercontent.com/Koustav216/Backend-Setup/main/src/utils/asyncHandler.js'
+).then(r => r.text());
+
+<span style="font-size: 1.5rem; color: #000;">This template is a complete Express + MongoDB backend setup.</span>
+
+## Installation
+
+<Steps>
+
+1. Run command:
+
+    ```bash
+      npx create-template-command init <project-name>
+    ```
+
+2. Select backend template:
+
+   ![Backend setup](/src/assets/backend1.png)
+
+3. After installation complete:
+
+   ![Backend setup](/src/assets/backend2.png)
+</Steps>
+## Folder Structure:s
+
+   <FileTree>
+   - src/
+     - db/
+       - **index.js**
+     - middlewares/
+       - auth.middleware.js
+     - models/
+       - user.model.js
+     - utils/
+       - ApiError.js
+       - ApiResponse.js
+       - asyncHandler.js
+   - .gitattributes
+   - package-lock.json
+   - package.json
+   </FileTree>
+
+## Source Files
+
+<Tabs>
+  <TabItem label="db/index.js">
+    <Code code={dbCode} lang="js" title="src/db/index.js" />
+  </TabItem>
+
+  <TabItem label="auth.middleware.js">
+    <Code code={authCode} lang="js" title="src/middlewares/auth.middleware.js" />
+  </TabItem>
+
+  <TabItem label="user.model.js">
+    <Code code={userModelCode} lang="js" title="src/models/user.model.js" />
+  </TabItem>
+
+  <TabItem label="ApiError.js">
+    <Code code={apiErrorCode} lang="js" title="src/utils/ApiError.js" />
+  </TabItem>
+
+  <TabItem label="ApiResponse.js">
+    <Code code={apiResponseCode} lang="js" title="src/utils/ApiResponse.js" />
+  </TabItem>
+
+  <TabItem label="asyncHandler.js">
+    <Code code={asyncHandlerCode} lang="js" title="src/utils/asyncHandler.js" />
+  </TabItem>
+</Tabs>
+

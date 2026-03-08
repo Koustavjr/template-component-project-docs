@@ -1,0 +1,32 @@
+---
+title: AI Prompt
+description: A guide to install AI generated components.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
+import {Badge} from "@astrojs/starlight/components";
+
+
+### Give prompt and generate your component 
+<Badge text="Beta" variant="note" style="font-size: 2rem; margin: 1rem;"/>
+
+<Steps>
+
+1. Set up react project:
+
+        ```bash
+        npm create vite@latest <project-name> -- --template react
+        ```
+
+2. Run command to install component:
+
+        ```bash
+        npx create-template-command generate <PROMPT>
+        ```
+
+</Steps>
+
+<Aside>
+    This will run the command and generate the component in the project.
+</Aside>

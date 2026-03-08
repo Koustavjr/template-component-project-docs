@@ -1,0 +1,59 @@
+---
+title: Glass-login component Installation
+description: A guide to install glass-login component.
+---
+
+# Install components into your existing project
+
+import { Steps } from "@astrojs/starlight/components";
+
+
+<Steps>
+1. Create a vite react project:
+   ```bash
+        npm create vite@latest <project-name> -- --template react
+   ```
+2. Run command to install component:
+
+   ```bash
+        npx create-template-command component glass-login
+   ```
+
+</Steps>
+
+## Preview
+
+```jsx live
+import { z } from 'zod';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8),
+});
+
+export default function GlassLogin() {
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: zodResolver(loginSchema),
+  });
+
+  return (
+    <div style={{ padding: "2rem" }}>
+      <h2>Welcome Back</h2>
+      <form onSubmit={handleSubmit((d) => console.log(d))}>
+        <input {...register("email")} placeholder="Email" />
+        {errors.email && <p>{errors.email.message}</p>}
+        <input {...register("password")} type="password" placeholder="Password" />
+        {errors.password && <p>{errors.password.message}</p>}
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  );
+}
+```
+
+
+
+
+
